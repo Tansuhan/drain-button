@@ -71,37 +71,65 @@ dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums}
 #msgs{margin:8px 0 0;padding:0;list-style:none}
 #note{margin:8px 0 0}#note:empty{display:none}
 .error{color:var(--err)}.warn{color:var(--warn)}
-/* 手機：上方固定 3D，下方分頁滑桿，整頁不捲動 */
-@media (max-width:800px){
-body{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;grid-template:"stage" minmax(0,1fr) "form" auto "out" auto / minmax(0,1fr)}
-aside,main,.foot{display:contents}
-header{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#view{grid-area:stage;min-height:0;margin-bottom:30px}
-#plan{display:block}.tools{flex-direction:column;top:10px;left:10px;z-index:3}
-#sketch{display:none;grid-area:stage;z-index:2;width:100%;height:100%;min-height:0;max-height:none;margin:0;padding:8px 8px 36px;background:var(--panel)}
-.plan #sketch{display:block}.plan #cut,.plan #front{display:none}
-.status{grid-area:stage;align-self:end;z-index:2;pointer-events:none;background:var(--panel);padding:5px 12px;font-size:13px}
-.status dl{gap:0 14px;justify-content:center}#msgs,#note{margin:2px 0 0}
-#form{grid-area:form;background:var(--panel);border-top:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr)}
-.tabs button{border:0;border-radius:0;border-bottom:2px solid var(--line);background:none;min-height:44px;padding:0;color:var(--mute)}
-.tabs button[aria-pressed=true]{border-bottom-color:var(--ink);background:none;color:var(--ink)}
-.panel{height:196px;padding:8px 16px;display:flex;flex-direction:column;overflow:auto}
-.fields,.more,#toggle[aria-expanded=false]+.more{display:contents}#toggle{display:none}
-.panel [data-tab]:not(.here){display:none}
-.panel .btns button{flex:1;min-height:42px}.panel .btns{margin-bottom:4px}
-.row{grid-template-columns:90px minmax(0,1fr) 62px;min-height:45px;flex:none;font-size:15px}
-.chk{min-height:45px;flex:none}input[type=checkbox]{width:20px;height:20px}
-#reset{min-height:44px;margin-top:6px}
-input[type=number]{height:36px;font-size:16px}
-input[type=range]{height:44px;touch-action:none}
-input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px}
-input[type=range]::-moz-range-thumb{width:22px;height:22px}
-.out{grid-area:out;background:var(--panel);padding:8px 16px 12px;flex-wrap:nowrap}.out button{min-height:46px;flex:1}
+/* compact：手機與觸控裝置。上方固定 3D，下方分頁滑桿，整頁不捲動。class 由 body 開頭的程式決定 */
+.compact body{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;grid-template:"stage" minmax(0,1fr) "form" auto "out" auto / minmax(0,1fr)}
+.compact aside,.compact main,.compact .foot{display:contents}
+.compact header{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.compact #view{grid-area:stage;min-height:0;margin-bottom:30px}
+.compact #plan{display:block}
+.compact .tools{flex-direction:column;top:10px;left:10px;z-index:3}
+.compact #sketch{display:none;grid-area:stage;z-index:2;width:100%;height:100%;min-height:0;max-height:none;margin:0;padding:8px 8px 36px;background:var(--panel)}
+.compact .plan #sketch{display:block}
+.compact .plan #cut,.compact .plan #front{display:none}
+.compact .status{grid-area:stage;align-self:end;z-index:2;pointer-events:none;background:var(--panel);padding:5px 12px;font-size:13px}
+.compact .status dl{gap:0 14px;justify-content:center}
+.compact #msgs,.compact #note{margin:2px 0 0}
+.compact #form{grid-area:form;background:var(--panel);border-top:1px solid var(--line)}
+.compact .tabs{display:grid;grid-template-columns:repeat(5,1fr)}
+.compact .tabs button{border:0;border-radius:0;border-bottom:2px solid var(--line);background:none;min-height:44px;padding:0;color:var(--mute)}
+.compact .tabs button[aria-pressed=true]{border-bottom-color:var(--ink);background:none;color:var(--ink)}
+.compact .panel{height:196px;padding:8px 16px;display:flex;flex-direction:column;overflow:auto}
+.compact .fields,.compact .more,.compact #toggle[aria-expanded=false]+.more{display:contents}
+.compact #toggle{display:none}
+.compact .panel [data-tab]:not(.here){display:none}
+.compact .panel .btns button{flex:1;min-height:42px}
+.compact .panel .btns{margin-bottom:4px}
+.compact .row{grid-template-columns:90px minmax(0,1fr) 62px;min-height:45px;flex:none;font-size:15px}
+.compact .chk{min-height:45px;flex:none}
+.compact input[type=checkbox]{width:20px;height:20px}
+.compact #reset{min-height:44px;margin-top:6px}
+.compact input[type=number]{height:36px;font-size:16px}
+.compact input[type=range]{height:44px;touch-action:none}
+.compact input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px}
+.compact input[type=range]::-moz-range-thumb{width:22px;height:22px}
+.compact .out{grid-area:out;background:var(--panel);padding:8px 16px 12px;flex-wrap:nowrap}
+.compact .out button{min-height:46px;flex:1}
+/* wide：橫向（摺疊機展開、手機橫拿、平板）。左右並排，摺疊機的分界剛好在摺痕上 */
+.wide body{grid-template:"form stage" minmax(0,1fr) "out stage" auto / min(50%,460px) minmax(0,1fr)}
+.wide #view{border-left:1px solid var(--line)}
+.wide .status{border-left:1px solid var(--line)}
+.wide #form{border-top:0;display:flex;flex-direction:column;min-height:0}
+.wide .panel{height:auto;flex:1;min-height:0}
+@media (min-height:460px){
+.wide body{grid-template:"plan stage" minmax(0,1fr) "form stage" auto "out stage" auto / min(50%,460px) minmax(0,1fr)}
+.wide .panel{height:196px;flex:none}
+.wide #sketch,.wide .plan #sketch{display:block;grid-area:plan;padding:10px}
+.wide #plan{display:none}.wide .plan #cut,.wide .plan #front{display:block}
 }
 </style>
 </head>
 <body>
+<script>
+// 網址加上 ?touch=1 可以在電腦上預覽觸控版面
+function layout() {
+  const w = innerWidth, h = innerHeight, c = document.documentElement.classList;
+  const compact = w <= 800 || matchMedia('(pointer: coarse)').matches || /[?&]touch=1/.test(location.search);
+  c.toggle('compact', compact);
+  c.toggle('wide', compact && w >= 560 && w > h);
+}
+layout();
+addEventListener('resize', layout);
+</script>
 <aside>
 <header><h1>引流鈕產生器</h1><small>單位：mm</small></header>
 <svg id="sketch" viewBox="0 0 360 318" role="img" aria-label="引流鈕簡圖，標示各參數的量測位置">
