@@ -8,6 +8,6 @@ Set the dimensions of a drain button, preview it in 3D, and export a single STL 
 - Everything runs in your browser. Nothing is uploaded. `index.html` also works offline.
 - Research prototype. Not a medical device. Check every exported model before use.
 
-Current version: 1.3.0
+Current version: 1.4.0
 
 Bundles [three.js](https://github.com/mrdoob/three.js) (MIT) and [Manifold](https://github.com/elalish/manifold) (Apache-2.0).
